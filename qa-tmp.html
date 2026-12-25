@@ -44,6 +44,7 @@ nav a:hover{color:var(--ink)}
 .hero > .bgvid{position:absolute;inset:0;overflow:hidden;container-type:size;pointer-events:none}
 .bgvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .bgvid iframe{position:absolute;top:50%;left:50%;width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);transform:translate(-50%,-50%) scale(1.35);border:0}
+.bgvid.vert iframe{width:max(100cqw,56.25cqh);height:max(177.78cqw,100cqh);transform:translate(-50%,-50%) scale(1.04)} /* вертикальне відео заповнює екран по ширині, зайве зверху і знизу обрізається */
 .bgvid::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(13,12,11,.88) 0%,rgba(13,12,11,.45) 55%,rgba(13,12,11,.6) 100%)}
 .hero.hasvid{--ink:#EDE8DF;--muted:#C9C3B8;--soft:#DDD7CC;--bg:#0D0C0B;--ink-strong:#FFFFFF;--line-5:#8A857C;color:var(--ink)}
 .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--muted)}
@@ -276,6 +277,11 @@ var DATA = {"works":[{"order":1,"cat":"Wedding story","titleUk":"Yurii & Maryna 
       box.style.background = '#0D0C0B url("https://i.ytimg.com/vi/' + id + '/hqdefault.jpg") center/cover no-repeat';
       big.onload = function () { if (big.naturalWidth > 320) box.style.backgroundImage = 'url("' + big.src + '")'; };
       big.src = 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg';
+      // вертикальне відео (Shorts): свій кадр без чорних смуг і плеєр, що заповнює екран по ширині
+      var tall = new Image();
+      tall.onload = function () { if (tall.naturalHeight > tall.naturalWidth) { box.classList.add('vert'); big.onload = null; box.style.backgroundImage = 'url("' + tall.src + '")'; } };
+      tall.src = 'https://i.ytimg.com/vi/' + id + '/oar2.jpg';
+      if (/\/shorts\//.test(reel)) box.classList.add('vert');
       var slowNet = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
       // Плеєр важкий, тому вмикається вже після показу сторінки; на повільному інтернеті лишається кадр
       var startHero = function () {
