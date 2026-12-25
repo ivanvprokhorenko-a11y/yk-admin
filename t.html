@@ -59,7 +59,8 @@ h2{margin:0;font-size:clamp(40px,6vw,76px);line-height:1}
 .work>.in{display:flex;flex-direction:column;gap:16px}
 .shot{position:relative;display:block;width:100%;padding:0;aspect-ratio:16/9;background:var(--panel) center/cover no-repeat;border:1px solid var(--line-2);cursor:pointer;transition:border-color .5s,transform .7s cubic-bezier(.2,.7,.2,1);overflow:hidden}
 .shot:hover,.shot:focus-visible{border-color:var(--ink);transform:scale(1.012)}
-.shot::after{content:"";position:absolute;inset:14px;border:1px solid var(--focus);opacity:0;transition:opacity .5s}
+.shot::after{content:"";position:absolute;inset:14px;border:1px solid var(--focus);opacity:0;transition:opacity .5s;pointer-events:none}
+.shot.on{cursor:default}.shot.on::after{display:none}.shot.on:hover{transform:none;border-color:var(--line-2)}
 .shot:hover::after{opacity:1}
 .shot .play{position:absolute;left:18px;bottom:16px;display:inline-flex;align-items:center;gap:10px;padding:8px 12px;background:rgba(13,12,11,.72);color:#EDE8DF}
 .shot iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -280,14 +281,8 @@ var DATA = {"works":[{"order":1,"cat":"Wedding story","titleUk":"Yurii & Maryna 
       var startHero = function () {
         var yf = document.createElement('iframe');
         yf.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id + '&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&enablejsapi=1';
-        yf.allow = 'autoplay; encrypted-media'; yf.tabIndex = -1; yf.title = ''; yf.style.opacity = '0'; yf.style.transition = 'opacity 1.2s ease';
-        yf.addEventListener('load', function () {
-          try { yf.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*'); } catch (e) {}
-        });
-        addEventListener('message', function (e) {
-          if (e.source !== yf.contentWindow || !/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname)) return;
-          try { var m = JSON.parse(e.data); if (m.info && m.info.playerState === 1) yf.style.opacity = '1'; } catch (x) {}
-        });
+        yf.allow = 'autoplay; encrypted-media'; yf.tabIndex = -1; yf.title = ''; yf.style.transition = 'opacity 1.2s ease';
+        reveal(yf);
         box.appendChild(yf);
       };
       if (location.protocol !== 'file:' && !slowNet) { // з файлу на диску YouTube вбудоване відео не грає
@@ -317,7 +312,29 @@ var DATA = {"works":[{"order":1,"cat":"Wedding story","titleUk":"Yurii & Maryna 
     hi.onload = function () { if (hi.naturalWidth > 320) node.style.backgroundImage = 'url("' + hi.src + '")'; };
     hi.src = base + (w.v ? 'oar2.jpg' : 'maxresdefault.jpg');
   }
-  function stopPv() { if (pvFrame) { if (pvFrame.parentNode) pvFrame.parentNode.removeChild(pvFrame); pvFrame = null; } }
+  /* Відео стає видимим, коли плеєр повідомив, що грає. Плеєр відповідає не одразу, тому питаємо його кілька разів;
+     якщо відповіді немає зовсім, показуємо відео через кілька секунд після завантаження. */
+  var watched = [];
+  function reveal(f) {
+    f.style.opacity = '0'; f._seen = false; watched.push(f);
+    f.addEventListener('load', function () {
+      var tries = 0, t = setInterval(function () {
+        if (f._seen || !f.isConnected || ++tries > 40) { clearInterval(t); return; }
+        try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*'); } catch (e) {}
+      }, 250);
+      setTimeout(function () { if (f.isConnected) f.style.opacity = '1'; }, 4000);
+    });
+  }
+  addEventListener('message', function (e) {
+    var f = null; for (var i = 0; i < watched.length; i++) if (watched[i].contentWindow === e.source) f = watched[i];
+    if (!f) return;
+    try {
+      if (!/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname)) return;
+      var m = JSON.parse(e.data); f._seen = true;
+      if (m.info && m.info.playerState === 1) f.style.opacity = '1';
+    } catch (x) {}
+  });
+  function stopPv() { if (pvFrame) { if (pvFrame.parentNode) pvFrame.parentNode.removeChild(pvFrame); watched = watched.filter(function (x) { return x !== pvFrame; }); pvFrame = null; } }
   function startPv(shot, id) {
     if (local || calm || !shot.isConnected) return;
     if (pvFrame && pvFrame.parentNode === shot) return;
@@ -325,17 +342,9 @@ var DATA = {"works":[{"order":1,"cat":"Wedding story","titleUk":"Yurii & Maryna 
     var f = document.createElement('iframe'); f.className = 'pv'; f.tabIndex = -1; f.title = ''; f.setAttribute('aria-hidden', 'true');
     f.allow = 'autoplay; encrypted-media';
     f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id + '&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&enablejsapi=1';
-    f.addEventListener('load', function () { try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 2, channel: 'widget' }), '*'); } catch (e) {} });
+    reveal(f);
     shot.appendChild(f); pvFrame = f;
   }
-  addEventListener('message', function (e) { // прев'ю видно лише коли відео справді грає
-    if (!pvFrame || e.source !== pvFrame.contentWindow) return;
-    try {
-      if (!/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname)) return;
-      var m = JSON.parse(e.data); if (m.info && m.info.playerState === 1) pvFrame.style.opacity = '1';
-    } catch (x) {}
-  });
-
   var n = 0;
   function makeCard(w) {
     var card = el('article', 'work' + (w.v ? '' : ' film rv')); card.setAttribute('data-cat', w.cat || '');
@@ -349,7 +358,7 @@ var DATA = {"works":[{"order":1,"cat":"Wedding story","titleUk":"Yurii & Maryna 
       var f = document.createElement('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + w.yt + '?autoplay=1&rel=0&playsinline=1';
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = w.titleUk;
-      var box = el('div', 'shot'); box.style.cursor = 'default'; box.appendChild(f);
+      var box = el('div', 'shot on'); box.appendChild(f);
       shot.parentNode.replaceChild(box, shot); card._shot = null;
     });
     card._shot = shot; card._id = w.yt;
