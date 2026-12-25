@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base target="_top">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<style>
+:root{color-scheme:dark light;--bg:#0D0C0B;--ink:#EDE8DF;--ink-strong:#FFFFFF;--muted:#B5AFA5;--soft:#D2CCC1;--faint:#8A857C;--panel:#171513;--line-1:#23201D;--line-2:#2E2A26;--line-3:#3A3631;--line-5:#5A554E;--header:rgba(13,12,11,.86);--focus:rgba(237,232,223,.45);--hero:radial-gradient(ellipse at 70% 30%,#26221E 0%,#131110 55%,#0D0C0B 100%);--rec:#E5372B}
+@media (prefers-color-scheme: light){:root{--bg:#F4F0E8;--ink:#171513;--ink-strong:#000000;--muted:#5E5952;--soft:#3D3934;--faint:#6B665E;--panel:#E9E3D8;--line-1:#E0D9CD;--line-2:#D4CCBF;--line-3:#C4BCAE;--line-5:#9A9284;--header:rgba(244,240,232,.88);--focus:rgba(23,21,19,.45);--hero:radial-gradient(ellipse at 70% 30%,#FBF8F2 0%,#EFE9DE 55%,#E6DFD2 100%)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Manrope',system-ui,sans-serif}
+a{color:var(--ink)}
+.en{display:none}.lang-en .uk{display:none}.lang-en .en{display:inline}
+.wrap{max-width:1280px;margin:0 auto;padding-left:24px;padding-right:24px}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em}
+.serif{font-family:'Cormorant Garamond',serif;font-weight:400}
+.muted{color:var(--muted)}.soft{color:var(--soft)}
+header{position:sticky;top:0;z-index:10;background:var(--header);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-1)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none}
+.yk{display:inline-flex;align-items:center;justify-content:center;width:40px;height:30px;border:1px solid var(--ink);font-family:'Cormorant Garamond',serif;font-size:20px;letter-spacing:.06em}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;font-size:14px}
+nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;color:var(--muted);transition:color .3s}
+nav a:hover{color:var(--ink)}
+.tools{display:flex;align-items:center;gap:14px}
+.langs{display:flex;border:1px solid var(--line-3)}
+.langs button{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;min-width:44px;min-height:44px;border:0;cursor:pointer;background:transparent;color:var(--muted)}
+.langs button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;text-decoration:none;font-weight:600;background:var(--ink);color:var(--bg);transition:background .35s,transform .35s}
+.btn:hover{background:var(--ink-strong);transform:translateY(-2px)}
+.btn.small{min-height:44px;padding:0 20px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--ink);font-weight:400;border:1px solid var(--line-5)}
+.btn.ghost:hover{border-color:var(--ink);background:transparent}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--rec);display:inline-block;animation:rec 1.6s linear infinite}
+@keyframes rec{0%,60%{opacity:1}61%,100%{opacity:.15}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.hero{position:relative;min-height:720px;margin-top:28px;border:1px solid var(--line-3);background:var(--hero);display:flex;flex-direction:column;justify-content:space-between;padding:28px;overflow:hidden}
+.hero > *{position:relative}
+.hero > .bgvid{position:absolute;inset:0;overflow:hidden;container-type:size;pointer-events:none}
+.bgvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bgvid iframe{position:absolute;top:50%;left:50%;width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);transform:translate(-50%,-50%) scale(1.35);border:0}
+.bgvid::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(13,12,11,.88) 0%,rgba(13,12,11,.45) 55%,rgba(13,12,11,.6) 100%)}
+.hero.hasvid{--ink:#EDE8DF;--muted:#C9C3B8;--soft:#DDD7CC;--bg:#0D0C0B;--ink-strong:#FFFFFF;--line-5:#8A857C;color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--muted)}
+.hero h1{margin:0;font-size:clamp(52px,9vw,128px);line-height:.95;letter-spacing:-.01em;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) .45s both}
+.hero .lead{margin:0;max-width:560px;font-size:18px;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) .7s both}
+.hero .kicker{margin:0;text-transform:uppercase;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) .25s both}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;padding-top:6px;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) .95s both}
+.stack{display:flex;flex-direction:column;gap:22px;max-width:880px}
+section.sec{padding-top:130px;scroll-margin-top:-40px}
+h2{margin:0;font-size:clamp(40px,6vw,76px);line-height:1}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.work>.in{display:flex;flex-direction:column;gap:16px}
+.shot{position:relative;display:block;width:100%;padding:0;aspect-ratio:16/9;background:var(--panel) center/cover no-repeat;border:1px solid var(--line-2);cursor:pointer;transition:border-color .5s,transform .7s cubic-bezier(.2,.7,.2,1);overflow:hidden}
+.shot:hover,.shot:focus-visible{border-color:var(--ink);transform:scale(1.012)}
+.shot::after{content:"";position:absolute;inset:14px;border:1px solid var(--focus);opacity:0;transition:opacity .5s;pointer-events:none}
+.shot.on{cursor:default}.shot.on::after{display:none}.shot.on:hover{transform:none;border-color:var(--line-2)}
+.shot:hover::after{opacity:1}
+.shot .play{position:absolute;left:18px;bottom:16px;display:inline-flex;align-items:center;gap:10px;padding:8px 12px;background:rgba(13,12,11,.72);color:#EDE8DF}
+.shot iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.work h3{margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:30px;line-height:1.1}
+.work p{margin:0;color:var(--muted)}
+.row{display:flex;gap:18px;align-items:baseline}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));border-top:1px solid var(--line-3)}
+.step{padding:32px 28px 32px 0;display:flex;flex-direction:column;gap:14px;border-bottom:1px solid var(--line-1)}
+.step h3{margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:32px}
+.step p{margin:0;color:var(--muted)}
+.about{display:flex;flex-wrap:wrap;gap:48px 72px;align-items:center}
+.portrait{flex:1 1 320px;max-width:460px;aspect-ratio:4/5;background:var(--panel) center/cover no-repeat;border:1px solid var(--line-2)}
+.about .txt{flex:999 1 420px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.about p{margin:0;max-width:560px}
+.contact{border:1px solid var(--line-3);padding:clamp(32px,6vw,88px);display:flex;flex-direction:column;gap:28px;align-items:flex-start}
+.contact h2{font-size:clamp(44px,8vw,112px);line-height:.98}
+.contact p{margin:0;max-width:520px;font-size:18px}
+.links{display:flex;flex-wrap:wrap;gap:14px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:56px;padding-bottom:48px;color:var(--muted)}
+.empty{color:var(--muted);border:1px dashed var(--line-3);padding:32px}
+/* ===== 3D і рух ===== */
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero{perspective:1200px;min-height:max(720px,92vh);min-height:max(720px,92svh)}
+.stage{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:40px;transform-style:preserve-3d;transform:rotateX(calc(var(--rx,0deg) + var(--sx,0deg))) rotateY(var(--ry,0deg));transition:transform .25s ease-out;will-change:transform}
+.stage .meta{transform:translateZ(30px)}
+.stage{padding:0 28px}.stage .stack{transform:translateZ(36px)}
+.ringwrap{position:absolute;right:24%;top:40%;transform-style:preserve-3d;transform:translateZ(-60px) rotateX(-18deg) rotateZ(-10deg);pointer-events:none}
+.ring{--r:240px;position:relative;width:0;height:0;transform-style:preserve-3d;animation:spin 32s linear infinite}
+.ring span{position:absolute;left:0;top:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:44px;line-height:1;color:var(--muted);transform:rotateY(var(--a)) translateZ(var(--r))}
+@keyframes spin{to{transform:rotateY(360deg)}}
+.hero h1{perspective:900px;animation:none}
+.hero h1 .w{display:inline-block;transform-origin:50% 100%;animation:flip 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.35s + var(--d) * .09s)}
+@keyframes flip{from{opacity:0;transform:rotateX(-85deg) translateY(30px)}to{opacity:1;transform:none}}
+.marq{overflow:hidden;white-space:nowrap;border-top:1px solid var(--line-1);border-bottom:1px solid var(--line-1);margin-top:28px;padding:18px 0}
+.marq .track{display:inline-block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(36px,6vw,84px);line-height:1.1;color:var(--muted);animation:marq 36s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}
+.strip{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px calc(50% - min(300px,41vw)) 44px;perspective:1400px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.strip::-webkit-scrollbar{display:none}
+.strip .work{flex:0 0 min(600px,82vw);scroll-snap-align:center;transform-style:preserve-3d}
+.strip .work>.in{transform:rotateY(var(--cy,0deg)) translateZ(var(--cz,0px));opacity:var(--co,1);transition:transform .12s linear,opacity .12s linear}
+.strip .work.near>.in{will-change:transform}
+.strip .empty{flex:1 0 auto;margin:0 auto}
+.stripnav{display:flex;justify-content:center;gap:12px}
+.stripnav button{width:52px;height:52px;border:1px solid var(--line-5);background:transparent;color:var(--ink);font-size:20px;cursor:pointer;transition:border-color .3s,background .3s,color .3s}
+.stripnav button:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.steps{border-top:0;gap:20px;perspective:1100px}
+.step{padding:28px;border:1px solid var(--line-2);background:var(--panel)}
+[data-tilt]{transform:rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform .3s ease-out;transform-style:preserve-3d}
+.about{perspective:1100px}
+.js .rv{opacity:0;transform:translateY(48px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ===== Роботи v2: фільми + вертикальна плівка Reels ===== */
+.filters{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;min-height:44px;padding:0 18px;border:1px solid var(--line-5);background:transparent;color:var(--muted);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.chip:hover{color:var(--ink);border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sub{display:flex;align-items:center;gap:14px;margin:0 0 8px;color:var(--muted)}
+.sub::after{content:"";flex:1;height:1px;background:var(--line-2)}
+.films{display:grid;gap:36px;margin-bottom:72px}
+.film .shot{aspect-ratio:16/9}
+.film h3{font-size:clamp(30px,4vw,48px)}
+.strip{padding:36px calc(50% - min(150px,32vw)) 44px}
+.strip .work{flex:0 0 min(300px,64vw)}
+.strip .shot{aspect-ratio:9/16;border-radius:22px}
+.strip .shot::after{border-radius:12px}
+.strip .work h3{font-size:24px}
+.shot .pv{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .6s ease}
+[hidden]{display:none!important}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.quote{margin:0;border:1px solid var(--line-2);background:var(--panel);padding:28px;display:flex;flex-direction:column;gap:18px}
+.quote p{margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;line-height:1.3}
+.quote footer{display:block;padding:0;color:var(--muted)}
+@media (max-width:1024px){section.sec{padding-top:104px}.hero{min-height:640px}.ringwrap{right:18%}.ring{--r:180px}.ring span{font-size:34px}}
+@media (max-width:720px){.ringwrap{display:none}.ring{--r:130px}.ring span{font-size:26px}.stage{padding:0}.stage .stack{transform:translateZ(16px)}.strip{gap:16px}}
+@media (max-width:720px){.brandname,.meta .fmt{display:none}nav{order:3;width:100%;justify-content:space-between}.hero{min-height:560px;padding:18px}section.sec{padding-top:80px;scroll-margin-top:64px}.hero .cta .btn,.links .btn{flex:1 1 100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="root" class="lang-uk">
+
+<header><div class="wrap bar">
+  <a class="brand" href="#top" data-go="top" aria-label="Yuliia Kozynets"><span class="yk">YK</span><span class="brandname mono muted" style="text-transform:uppercase">Yuliia Kozynets</span></a>
+  <nav aria-label="Основна навігація">
+    <a href="#works" data-go="works"><span class="uk">Роботи</span><span class="en">Works</span></a>
+    <a href="#approach" data-go="approach"><span class="uk">Підхід</span><span class="en">Approach</span></a>
+    <a href="#about" data-go="about"><span class="uk">Про мене</span><span class="en">About</span></a>
+  </nav>
+  <div class="tools">
+    <div class="langs" role="group" aria-label="Мова / Language">
+      <button type="button" data-lang="uk" aria-pressed="true">UA</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn small" href="#contact" data-go="contact"><span class="dot" aria-hidden="true"></span><span class="uk">Написати</span><span class="en">Get in touch</span></a>
+  </div>
+</div></header>
+
+<main>
+<div class="wrap" id="top">
+  <div class="hero" id="hero"><div class="stage" id="stage">
+    <div class="ringwrap" aria-hidden="true"><div class="ring" id="ring"></div></div>
+    <div class="meta mono"><span style="display:inline-flex;align-items:center;gap:10px;color:var(--ink)"><span class="dot" aria-hidden="true"></span>REC</span><span id="tc">00:00:00:00</span><span class="fmt">4K · 24 FPS · 2.39:1</span></div>
+    <div class="stack">
+      <p class="kicker mono muted"><span class="uk">Відеограф · Чернігів, Київ / Європа</span><span class="en">Videographer · Chernihiv, Kyiv / Europe</span></p>
+      <h1 class="serif"><span class="uk" data-t="Перший екран: заголовок" data-i="0">У кадрі — справжнє</span><span class="en" data-t="Перший екран: заголовок" data-i="1">Nothing staged. Everything felt</span></h1>
+      <p class="lead soft"><span class="uk" data-t="Перший екран: підзаголовок" data-i="0">Знімаю весільні історії, особисті бренди та рекламу так, щоб за рік ви впізнали в кадрі себе, а не постановку.</span><span class="en" data-t="Перший екран: підзаголовок" data-i="1">Wedding stories, personal brands and commercials, filmed so that a year from now you still recognise yourself in the frame.</span></p>
+      <div class="cta">
+        <a class="btn" href="#contact" data-go="contact"><span class="uk">Обговорити зйомку</span><span class="en">Discuss your shoot</span></a>
+        <a class="btn ghost" href="#works" data-go="works"><span class="uk">Дивитися роботи</span><span class="en">See the work</span></a>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<div class="marq" aria-hidden="true"><div class="track">Wedding story · Brands · Personal brands · Clips · Backstage · Wedding story · Brands · Personal brands · Clips · Backstage · </div></div>
+
+<section class="sec" id="works">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 class="serif"><span class="uk">Роботи</span><span class="en">Works</span></h2>
+      <div class="filters" id="filters" role="group" aria-label="Фільтр за напрямом"></div>
+    </div>
+    <p class="sub mono" id="filmsHead"><span class="uk">ФІЛЬМИ</span><span class="en">FILMS</span></p>
+    <div class="films" id="films"></div>
+    <p class="sub mono" id="reelsHead"><span class="uk">REELS · ГОРТАЙТЕ ПЛІВКУ</span><span class="en">REELS · SCROLL THE STRIP</span></p>
+  </div>
+  <div class="strip" id="grid"></div>
+  <div class="stripnav" id="stripnav"><button type="button" data-dir="-1" aria-label="Попередня робота">&#8592;</button><button type="button" data-dir="1" aria-label="Наступна робота">&#8594;</button></div>
+  <div class="wrap"><p class="empty" id="noWorks" hidden><span class="uk">Скоро тут з’являться роботи.</span><span class="en">Works are coming soon.</span></p></div>
+</section>
+<section class="wrap sec" id="approach">
+  <div class="head rv"><h2 class="serif"><span class="uk">Як ми працюємо</span><span class="en">How we work</span></h2></div>
+  <div class="steps">
+    <div class="step rv" data-tilt><span class="mono muted"><span class="uk">ДУБЛЬ 1</span><span class="en">TAKE 1</span></span><h3><span class="uk">Знайомство</span><span class="en">We talk</span></h3><p><span class="uk">Ви пишете в Telegram або Instagram. Обговорюємо ідею, дату й настрій майбутнього відео.</span><span class="en">You message me on Telegram or Instagram. We talk through the idea, the date and the mood of the film.</span></p></div>
+    <div class="step rv" data-tilt><span class="mono muted"><span class="uk">ДУБЛЬ 2</span><span class="en">TAKE 2</span></span><h3><span class="uk">Зйомка</span><span class="en">We shoot</span></h3><p><span class="uk">Я поруч, але не заважаю. Ловлю живі моменти замість постановочних поз.</span><span class="en">I stay close without getting in the way, catching real moments instead of posed ones.</span></p></div>
+    <div class="step rv" data-tilt><span class="mono muted"><span class="uk">ДУБЛЬ 3</span><span class="en">TAKE 3</span></span><h3><span class="uk">Монтаж</span><span class="en">I edit</span></h3><p><span class="uk">Збираю історію, колір і звук.</span><span class="en">I shape the story, colour and sound.</span> <span id="days" hidden><span class="uk">Готове відео отримуєте за <b class="d"></b> днів.</span><span class="en">You receive the finished film within <b class="d"></b> days.</span></span></p></div>
+  </div>
+</section>
+
+<section class="wrap sec about" id="about">
+  <div class="portrait rv" data-tilt id="portrait" role="img" aria-label="Портрет Юлії Козинець"></div>
+  <div class="txt rv">
+    <span class="mono muted"><span class="uk">ЗА КАМЕРОЮ</span><span class="en">BEHIND THE CAMERA</span></span>
+    <h2 class="serif"><span class="uk">Юлія Козинець</span><span class="en">Yuliia Kozynets</span></h2>
+    <p class="soft" style="font-size:18px"><span class="uk" data-t="Про мене: абзац 1" data-i="0">Відеограф і авторка цифрового контенту. Знімаю відео й фото, веду SMM, працюю з весільними історіями, бекстейджами та особистими брендами.</span><span class="en" data-t="Про мене: абзац 1" data-i="1">Videographer and digital content creator. I shoot video and photo, run SMM, and work with wedding stories, backstage and personal brands.</span></p>
+    <p class="muted"><span class="uk" data-t="Про мене: абзац 2" data-i="0">Базуюся в Чернігові та Києві, на зйомки виїжджаю по Україні та Європі.</span><span class="en" data-t="Про мене: абзац 2" data-i="1">Based in Chernihiv and Kyiv, available for shoots across Ukraine and Europe.</span></p>
+  </div>
+</section>
+
+<section class="wrap sec" id="reviews" hidden>
+  <div class="head rv"><h2 class="serif"><span class="uk">Відгуки</span><span class="en">Kind words</span></h2></div>
+  <div class="quotes" id="quotes"></div>
+</section>
+<section class="wrap sec" id="contact">
+  <div class="contact rv">
+    <span class="mono" style="display:inline-flex;align-items:center;gap:10px"><span class="dot" aria-hidden="true"></span><span class="uk">ВАША СЦЕНА</span><span class="en">YOUR SCENE</span></span>
+    <h2 class="serif"><span class="uk" data-t="Контакт: заголовок" data-i="0">Розкажіть, що знімаємо</span><span class="en" data-t="Контакт: заголовок" data-i="1">Tell me what we're filming</span></h2>
+    <p class="soft"><span class="uk" data-t="Контакт: текст" data-i="0">Напишіть кілька слів про подію чи проєкт і бажану дату. Відповім особисто.</span><span class="en" data-t="Контакт: текст" data-i="1">Send a few words about your event or project and the date you have in mind. I reply personally.</span></p>
+    <div class="links" id="links"><noscript><a class="btn" href="https://instagram.com/yk_videographer">Instagram · @yk_videographer</a></noscript></div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap mono"><span>© <span id="year"></span> YULIIA KOZYNETS</span><span id="cities">CHERNIHIV · KYIV · EUROPE</span><span><span class="uk">КІНЕЦЬ ПЛІВКИ</span><span class="en">END OF REEL</span></span></footer>
+</div>
+
+<script>
+var DATA = {"works":[{"order":1,"cat":"Wedding story","titleUk":"Yurii & Maryna | Wedding Promo","titleEn":"Example: Anna & Oleh wedding","descUk":"A Wedding Story","descEn":"One line about the story","yt":"fuGDp4tEoa4","v":false,"cover":""}],"texts":{"Перший екран: заголовок":["Історії, які хочеться прожити знову.","Stories worth reliving."],"Перший екран: підзаголовок":["Весільні фільми, комерційні зйомки та візуальні історії. Поєдную естетику, емоції та кінематографічний погляд, щоб створювати відео, які залишаються в пам’яті.","Wedding films, commercial productions and visual storytelling. Blending aesthetics, emotion and a cinematic vision to create films that stay with you."],"Про мене: абзац 1":["Я Юлія - весільний та комерційний відеограф та креатор. Для мене кожна зйомка - це окрема історія зі своїм характером, атмосферою та емоціями. У своїх роботах приділяю особливу увагу деталям, композиції та справжнім емоціям. Працюю з парами, бізнесами та особистими брендами, створюючи візуальний контент, який має сенс.","I'm Yuliia - a wedding and commercial videographer. Every project is a unique story with its own character, atmosphere and rhythm. My work focuses on detail, colour, composition and genuine emotion. I collaborate with couples, businesses and personal brands to create meaningful visual content."],"Про мене: абзац 2":["Знімаю в Чернігові та по Україні. Відкрита до творчих проєктів, весільних і комерційних зйомок по всій Україні та за її межами.","Based in Chernihiv. Available for creative projects, weddings and commercial productions across Ukraine and internationally."],"Контакт: заголовок":["Створімо щось особливе разом.","Let's create something special together."],"Контакт: текст":["Плануєте весілля, запускаєте новий проєкт чи маєте ідею, яку хочете втілити у відео? Розкажіть мені про своє бачення, бажану дату та формат зйомки. Буду рада познайомитися та створити вашу історію.","Planning a wedding, launching a new project or bringing a creative idea to life? Tell me about your vision, preferred date and filming requirements. I'd love to meet you and bring your story to life."]},"contacts":{"Telegram":["yuliia_kozynets"],"Instagram":["yuliia_kozynets, yk_videographer"],"Міста":["Chernihiv · Kyiv · Europe"],"Строк здачі відео, днів":[""],"Шоуріл (посилання на файл MP4)":["https://www.youtube.com/shorts/CuC7c95flWQ"],"Портрет (посилання на фото)":["https://drive.google.com/thumbnail?id=1ixLHNmM5XPaLmmDHdcxB8zPQdHFJnCOK&sz=w1600"],"Телефон":["093 192 21 25"]},"reviews":[{"name":"Павло & Фаїна","event":"Весілля, липень 2026","uk":"Ви неймовірна, я не знаю як описати всі ті почуття і емоції які я маю переглядаючи ті відео та фото🥹😭 це дуже зворушливо вийшло 🥹❤️ я безмежно Вам вдячна ❤️❤️❤️ Ви найкраща ❤️","en":"Ви неймовірна, я не знаю як описати всі ті почуття і емоції які я маю переглядаючи ті відео та фото🥹😭 це дуже зворушливо вийшло 🥹❤️ я безмежно Вам вдячна ❤️❤️❤️ Ви найкраща ❤️"},{"name":"Микола & Вікторія","event":"Весілля, 20/06/26","uk":"Юлечкааа, всі відео просто неймовірні😍 я так наплакалась, мабуть, як ніколи в своєму житті! \nБезмежно Вам дякуємо, ви дуже талановита і класно закарбовуєте такі цінні спогади❤️❤️❤️ \nДякууууууую🥹🥹🥹💓💓💓💓💓💓💓💓💓","en":"Юлечкааа, всі відео просто неймовірні😍 я так наплакалась, мабуть, як ніколи в своєму житті! \nБезмежно Вам дякуємо, ви дуже талановита і класно закарбовуєте такі цінні спогади❤️❤️❤️ \nДякууууууую🥹🥹🥹💓💓💓💓💓💓💓💓💓"}]};
+(function () {
+  var root = document.getElementById('root');
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var all = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function pair(tag, uk, en) { var e = el(tag); e.appendChild(el('span', 'uk', uk)); e.appendChild(el('span', 'en', en)); return e; }
+  function slug(v) { return String(v || '').replace(/^@/, '').replace(/[^A-Za-z0-9_.]/g, ''); }
+  function https(v) { return /^https:\/\//.test(v || '') ? v : ''; }
+
+  // Тексти з аркуша «Тексти» (порожня клітинка = лишається текст за замовчуванням)
+  var T = DATA.texts || {};
+  all('[data-t]').forEach(function (n) {
+    var v = (T[n.getAttribute('data-t')] || [])[Number(n.getAttribute('data-i'))];
+    if (v) n.textContent = v;
+  });
+
+  // Контакти
+  var C = DATA.contacts || {};
+  var val = function (k) { return (C[k] || [''])[0]; };
+  var links = $('#links');
+  var tg = slug(val('Telegram'));
+  var igs = val('Instagram').split(/[\/,;\s]+/).map(slug).filter(Boolean);
+  var phone = val('Телефон'), digits = phone.replace(/\D/g, '');
+  if (digits.length === 10 && digits.charAt(0) === '0') digits = '38' + digits;
+  function link(cls, href, text, same) { var a = el('a', cls, text); a.href = href; if (!same) { a.target = '_blank'; a.rel = 'noopener'; } links.appendChild(a); }
+  if (tg) link('btn', 'https://t.me/' + tg, 'Telegram · @' + tg);
+  igs.forEach(function (ig, i) { link(!tg && i === 0 ? 'btn' : 'btn ghost', 'https://instagram.com/' + ig, 'Instagram · @' + ig); });
+  if (digits.length >= 10) link('btn ghost', 'tel:+' + digits, phone, true);
+  if (!links.querySelector('a')) link('btn', 'https://instagram.com/yk_videographer', 'Instagram · @yk_videographer'); // запасний контакт, якщо аркуш порожній
+  if (val('Міста')) $('#cities').textContent = val('Міста').toUpperCase();
+  var days = parseInt(val('Строк здачі відео, днів'), 10);
+  if (days > 0) { all('#days .d').forEach(function (b) { b.textContent = days; }); $('#days').hidden = false; }
+  var portrait = https(val('Портрет (посилання на фото)'));
+  if (portrait) $('#portrait').style.backgroundImage = 'url("' + encodeURI(portrait) + '")';
+  // Фонове відео першого екрана: посилання на YouTube або на файл MP4
+  var reel = https(val('Шоуріл (посилання на файл MP4)'));
+  if (reel && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var ym = reel.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/);
+    var box = el('div', 'bgvid'); box.setAttribute('aria-hidden', 'true');
+    if (ym) {
+      // Заставка: кадр ролика. Плеєр лишається невидимим, доки відео справді не заграє,
+      // тому логотип YouTube і його помилки на сайті ніколи не показуються.
+      var id = ym[1], big = new Image();
+      box.style.background = '#0D0C0B url("https://i.ytimg.com/vi/' + id + '/hqdefault.jpg") center/cover no-repeat';
+      big.onload = function () { if (big.naturalWidth > 320) box.style.backgroundImage = 'url("' + big.src + '")'; };
+      big.src = 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg';
+      var slowNet = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
+      // Плеєр важкий, тому вмикається вже після показу сторінки; на повільному інтернеті лишається кадр
+      var startHero = function () {
+        var yf = document.createElement('iframe');
+        yf.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&enablejsapi=1';
+        yf.allow = 'autoplay; encrypted-media'; yf.tabIndex = -1; yf.title = ''; yf.style.transition = 'opacity 1.2s ease';
+        reveal(yf);
+        box.appendChild(yf);
+      };
+      if (location.protocol !== 'file:' && !slowNet) { // з файлу на диску YouTube вбудоване відео не грає
+        if (document.readyState === 'complete') setTimeout(startHero, 300); else addEventListener('load', function () { setTimeout(startHero, 300); });
+      }
+    } else {
+      var v = document.createElement('video');
+      v.src = reel; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+      box.appendChild(v);
+    }
+    var hero0 = $('.hero'); hero0.classList.add('hasvid'); hero0.insertBefore(box, hero0.firstChild);
+  }
+  $('#year').textContent = new Date().getFullYear();
+
+  // ===== Роботи: широкі фільми окремо, вертикальні Reels у плівці =====
+  var grid = $('#grid'), films = $('#films'), works = DATA.works || [];
+  var local = location.protocol === 'file:'; // з файлу на диску YouTube вбудоване відео не грає
+  var pvFrame = null;                         // єдине живе прев'ю на сторінці
+
+  function poster(node, w) { node._w = w; } // сама картинка вантажиться, коли картка поруч з екраном
+  function loadPoster(node) {
+    var w = node && node._w; if (!w) return; node._w = null;
+    if (w.cover) { node.style.backgroundImage = 'url("' + encodeURI(w.cover) + '")'; return; }
+    var base = 'https://i.ytimg.com/vi/' + w.yt + '/';
+    node.style.backgroundImage = 'url("' + base + 'hqdefault.jpg")';
+    var hi = new Image(); // краща обкладинка, якщо YouTube її має (для Shorts вертикальна)
+    hi.onload = function () { if (hi.naturalWidth > 320) node.style.backgroundImage = 'url("' + hi.src + '")'; };
+    hi.src = base + (w.v ? 'oar2.jpg' : 'maxresdefault.jpg');
+  }
+  /* Відео стає видимим, коли плеєр повідомив, що грає. Плеєр відповідає не одразу, тому питаємо його кілька разів;
+     якщо відповіді немає зовсім, показуємо відео через кілька секунд після завантаження. */
+  var watched = [];
+  function reveal(f) {
+    f.style.opacity = '0'; f._seen = false; watched.push(f);
+    f.addEventListener('load', function () {
+      var tries = 0, t = setInterval(function () {
+        if (f._seen || !f.isConnected || ++tries > 40) { clearInterval(t); return; }
+        try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*'); } catch (e) {}
+      }, 250);
+      setTimeout(function () { if (f.isConnected && !f._seen) f.style.opacity = '1'; }, 4000); // плеєр мовчить зовсім: показуємо як є
+    });
+  }
+  addEventListener('message', function (e) {
+    var f = null; for (var i = 0; i < watched.length; i++) if (watched[i].contentWindow === e.source) f = watched[i];
+    if (!f) return;
+    try {
+      if (!/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname)) return;
+      var m = JSON.parse(e.data); f._seen = true;
+      if (!m.info) return;
+      if (m.info.playerState === 1) f.style.opacity = '1';
+      if (m.info.playerState === 0) { // кінець: граємо з початку (параметр loop у YouTube ламає частину відео, тому зациклюємо самі)
+        e.source.postMessage(JSON.stringify({ event: 'command', func: 'seekTo', args: [0, true] }), '*');
+        e.source.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*');
+      }
+    } catch (x) {}
+  });
+  function stopPv() { if (pvFrame) { if (pvFrame.parentNode) pvFrame.parentNode.removeChild(pvFrame); watched = watched.filter(function (x) { return x !== pvFrame; }); pvFrame = null; } }
+  function startPv(shot, id) {
+    if (local || calm || !shot.isConnected) return;
+    if (pvFrame && pvFrame.parentNode === shot) return;
+    stopPv();
+    var f = document.createElement('iframe'); f.className = 'pv'; f.tabIndex = -1; f.title = ''; f.setAttribute('aria-hidden', 'true');
+    f.allow = 'autoplay; encrypted-media';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&disablekb=1&enablejsapi=1';
+    reveal(f);
+    shot.appendChild(f); pvFrame = f;
+  }
+  var n = 0;
+  function makeCard(w) {
+    var card = el('article', 'work' + (w.v ? '' : ' film rv')); card.setAttribute('data-cat', w.cat || '');
+    var shot = el('button', 'shot'); shot.type = 'button';
+    shot.setAttribute('aria-label', 'Дивитися: ' + w.titleUk);
+    poster(shot, w);
+    var play = el('span', 'play mono'); play.appendChild(el('span', 'dot')); play.appendChild(document.createTextNode('PLAY'));
+    shot.appendChild(play);
+    shot.addEventListener('click', function () { // клік: повний плеєр зі звуком
+      stopPv();
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + w.yt + '?autoplay=1&rel=0&playsinline=1';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = w.titleUk;
+      var box = el('div', 'shot on'); box.appendChild(f);
+      shot.parentNode.replaceChild(box, shot); card._shot = null;
+    });
+    card._shot = shot; card._id = w.yt;
+    var row = el('div', 'row'); n++;
+    row.appendChild(el('span', 'mono muted', (n < 10 ? '0' : '') + n));
+    var txt = el('div'); txt.style.cssText = 'display:flex;flex-direction:column;gap:6px;min-width:0';
+    if (w.cat) txt.appendChild(el('span', 'mono muted', w.cat.toUpperCase()));
+    txt.appendChild(pair('h3', w.titleUk, w.titleEn));
+    if (w.descUk || w.descEn) txt.appendChild(pair('p', w.descUk, w.descEn));
+    // картка стоїть рівно (за нею «прилипає» плівка), а повертається в 3D внутрішній блок
+    var inner = el('div', 'in'); row.appendChild(txt); inner.appendChild(shot); inner.appendChild(row); card.appendChild(inner);
+    return card;
+  }
+  works.filter(function (w) { return !w.v; }).forEach(function (w) { films.appendChild(makeCard(w)); });
+  works.filter(function (w) { return w.v; }).forEach(function (w) { grid.appendChild(makeCard(w)); });
+  var filmCards = all('.work', films), cards = all('.work', grid);
+  var stripNear = !('IntersectionObserver' in window);
+  if (stripNear) filmCards.concat(cards).forEach(function (c) { loadPoster(c._shot); });
+  else {
+    var pio = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { if (x.isIntersecting) { loadPoster(x.target); pio.unobserve(x.target); } });
+    }, { rootMargin: '500px 0px' });
+    filmCards.forEach(function (c) { pio.observe(c._shot); });
+    new IntersectionObserver(function (es) { stripNear = es[0].isIntersecting; if (stripNear && typeof ask === 'function') ask(); }, { rootMargin: '500px 0px' }).observe(grid);
+  }
+
+  // Фільми: прев'ю при наведенні (комп'ютер) або коли кадр у центрі екрана (телефон)
+  var canHover = matchMedia('(hover: hover)').matches;
+  filmCards.forEach(function (c) {
+    c.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch' && c._shot) startPv(c._shot, c._id); });
+    c.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch' && pvFrame && c._shot && pvFrame.parentNode === c._shot) stopPv(); });
+  });
+  // Телефон: оживає той кадр (фільм або центр плівки), що найближче до середини екрана
+  var pickT = null, stripBest = null;
+  function pickTouch() {
+    clearTimeout(pickT);
+    pickT = setTimeout(function () {
+      var vh = innerHeight, best = null, bd = vh * .3;
+      filmCards.concat(stripBest ? [stripBest] : []).forEach(function (c) {
+        if (c.hidden || !c._shot) return;
+        var r = c._shot.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - vh / 2);
+        if (d < bd) { bd = d; best = c; }
+      });
+      if (best) startPv(best._shot, best._id); else stopPv();
+    }, 350);
+  }
+
+  // Фільтр за напрямом
+  var cats = []; works.forEach(function (w) { if (w.cat && cats.indexOf(w.cat) < 0) cats.push(w.cat); });
+  var filters = $('#filters');
+  function applyFilter(cat) {
+    stopPv();
+    filmCards.concat(cards).forEach(function (c) { c.hidden = !!cat && c.getAttribute('data-cat') !== cat; });
+    var anyF = filmCards.some(function (c) { return !c.hidden; }), anyR = cards.some(function (c) { return !c.hidden; });
+    $('#filmsHead').hidden = films.hidden = !anyF;
+    $('#reelsHead').hidden = grid.hidden = !anyR;
+    $('#stripnav').hidden = cards.filter(function (c) { return !c.hidden; }).length < 2;
+    $('#noWorks').hidden = anyF || anyR;
+    all('.chip', filters).forEach(function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-cat') || '') === (cat || ''))); });
+    grid.scrollLeft = 0; if (typeof ask === 'function') ask();
+  }
+  if (cats.length > 1) {
+    [''].concat(cats).forEach(function (c) {
+      var b = c ? el('button', 'chip', c) : pair('button', 'Усі', 'All'); if (!c) b.className = 'chip';
+      b.type = 'button'; b.setAttribute('data-cat', c);
+      b.addEventListener('click', function () { applyFilter(c); });
+      filters.appendChild(b);
+    });
+  }
+
+  // Відгуки
+  var reviews = DATA.reviews || [];
+  if (reviews.length) {
+    reviews.forEach(function (r) {
+      var q = el('figure', 'quote rv');
+      q.appendChild(pair('p', '«' + r.uk + '»', '“' + r.en + '”'));
+      var who = el('footer', 'mono'); who.textContent = r.name + (r.event ? ' · ' + r.event : ''); q.appendChild(who);
+      $('#quotes').appendChild(q);
+    });
+    $('#reviews').hidden = false;
+  }
+
+  // ===== 3D і рух =====
+  root.classList.add('js');
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Заголовок: слова «перекидаються» по одному
+  var wi = 0;
+  all('.hero h1 > span').forEach(function (sp) {
+    var words = sp.textContent.split(/\s+/).filter(Boolean); sp.textContent = ''; wi = 0;
+    words.forEach(function (w, i) {
+      var s = el('span', 'w', w); s.style.setProperty('--d', wi++);
+      sp.appendChild(s); if (i < words.length - 1) sp.appendChild(document.createTextNode(' '));
+    });
+  });
+
+  // 3D-кільце з назв напрямків
+  var ringText = 'WEDDING STORY \u00b7 BRANDS \u00b7 CLIPS \u00b7 BACKSTAGE \u00b7 ', ring = $('#ring');
+  ringText.split('').forEach(function (ch, i) {
+    var s = el('span', '', ch); s.style.setProperty('--a', (i * 360 / ringText.length) + 'deg'); ring.appendChild(s);
+  });
+
+  // Нахил сцени за курсором (комп'ютер) і за прокруткою (телефон)
+  var stage = $('#stage'), hero = $('#hero');
+  if (!calm) {
+    hero.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      var r = hero.getBoundingClientRect();
+      stage.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 8).toFixed(2) + 'deg');
+      stage.style.setProperty('--rx', ((.5 - (e.clientY - r.top) / r.height) * 6).toFixed(2) + 'deg');
+    });
+    hero.addEventListener('pointerleave', function () { stage.style.setProperty('--ry', '0deg'); stage.style.setProperty('--rx', '0deg'); });
+    all('[data-tilt]').forEach(function (t) {
+      t.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        var r = t.getBoundingClientRect();
+        t.style.setProperty('--ty', (((e.clientX - r.left) / r.width - .5) * 10).toFixed(2) + 'deg');
+        t.style.setProperty('--tx', ((.5 - (e.clientY - r.top) / r.height) * 10).toFixed(2) + 'deg');
+      });
+      t.addEventListener('pointerleave', function () { t.style.setProperty('--ty', '0deg'); t.style.setProperty('--tx', '0deg'); });
+    });
+  }
+
+  // Плівка Reels: картки повертаються в 3D, а кадр у центрі оживає сам
+  var tick = false, pvTimer = null, stripSeen = false;
+  function flow() {
+    tick = false;
+    var r = grid.getBoundingClientRect(), mid = r.left + r.width / 2, best = null, bestD = 9, m = [];
+    // спершу всі заміри, потім усі зміни стилю: інакше браузер перераховує верстку на кожній картці
+    cards.forEach(function (c) { if (!c.hidden) { var b = c.getBoundingClientRect(); m.push((b.left + b.width / 2 - mid) / b.width); } else m.push(null); });
+    cards.forEach(function (c, i) {
+      var raw = m[i]; if (raw === null) return;
+      var d = Math.max(-2.2, Math.min(2.2, raw)), key = d.toFixed(3);
+      if (c._k !== key) {
+        c._k = key;
+        c.style.setProperty('--cy', (calm ? 0 : -d * 22).toFixed(1) + 'deg');
+        c.style.setProperty('--cz', (calm ? 0 : -Math.abs(d) * 90).toFixed(0) + 'px');
+        c.style.setProperty('--co', (1 - Math.min(.5, Math.abs(d) * .25)).toFixed(2));
+      }
+      var near = Math.abs(raw) < 3;
+      if (near !== c._near) { c._near = near; c.classList.toggle('near', near); }
+      if (near && stripNear && c._shot) loadPoster(c._shot);
+      if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = c; }
+    });
+    stripBest = bestD < .5 ? best : null;
+    clearTimeout(pvTimer);
+    if (!canHover) { pickTouch(); return; }
+    if (best && best._shot && stripSeen && bestD < .5) pvTimer = setTimeout(function () { if (stripSeen && best._shot) startPv(best._shot, best._id); }, 450);
+  }
+  function ask() { if (!tick) { tick = true; requestAnimationFrame(flow); } }
+  grid.addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      stripSeen = es[0].isIntersecting;
+      if (!canHover) return;
+      if (stripSeen) ask(); else if (pvFrame && grid.contains(pvFrame)) { clearTimeout(pvTimer); stopPv(); }
+    }, { threshold: .3 }).observe(grid);
+  }
+  all('#stripnav button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var first = cards.filter(function (c) { return !c.hidden; })[0];
+      var w = first ? first.getBoundingClientRect().width + 28 : 0;
+      grid.scrollBy({ left: Number(b.getAttribute('data-dir')) * w, behavior: calm ? 'auto' : 'smooth' });
+    });
+  });
+  applyFilter('');
+
+  // Поява блоків під час прокрутки («монтажна склейка»)
+  var rv = all('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
+    }, { threshold: .12 });
+    rv.forEach(function (n) { io.observe(n); });
+  } else rv.forEach(function (n) { n.classList.add('in'); });
+
+  // Мова
+  all('[data-lang]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var l = b.getAttribute('data-lang');
+      root.classList.remove('lang-uk', 'lang-en'); root.classList.add('lang-' + l); document.documentElement.lang = l;
+      all('[data-lang]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    });
+  });
+
+  // Прокрутка до розділів (у вбудованому вікні звичайні #-посилання не працюють)
+  all('[data-go]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var t = document.getElementById(a.getAttribute('data-go'));
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Тайм-код прокрутки
+  var tc = $('#tc'), pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  var sTick = false, lastSx = '';
+  function onScroll() {
+    sTick = false;
+    var d = document.documentElement, max = Math.max(1, d.scrollHeight - innerHeight), y = scrollY;
+    var f = Math.round(Math.min(1, Math.max(0, y / max)) * 24 * 90);
+    tc.textContent = '00:' + pad(Math.floor(f / 1440)) + ':' + pad(Math.floor(f / 24) % 60) + ':' + pad(f % 24);
+    if (!calm) { // нахил першого екрана за прокруткою
+      var sx = Math.min(10, y / innerHeight * 12).toFixed(2) + 'deg';
+      if (sx !== lastSx) { lastSx = sx; stage.style.setProperty('--sx', sx); }
+    }
+    if (!canHover) pickTouch();
+  }
+  // усе, що реагує на прокрутку, рахується один раз на кадр
+  addEventListener('scroll', function () { if (!sTick) { sTick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+})();
+</script>
+</body>
+</html>
