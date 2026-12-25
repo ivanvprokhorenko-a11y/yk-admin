@@ -1,6 +1,10 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>t</title>
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>t2</title>
 <body style="background:#222;color:#fff;font:14px sans-serif">
-<p>A: nocookie</p><iframe width="480" height="270" src="https://www.youtube-nocookie.com/embed/fuGDp4tEoa4?autoplay=1&mute=1&playsinline=1" allow="autoplay; encrypted-media"></iframe>
-<p>B: nocookie, no-referrer</p><iframe width="480" height="270" referrerpolicy="no-referrer" src="https://www.youtube-nocookie.com/embed/fuGDp4tEoa4?autoplay=1&mute=1&playsinline=1" allow="autoplay; encrypted-media"></iframe>
-<p>C: youtube.com</p><iframe width="480" height="270" src="https://www.youtube.com/embed/fuGDp4tEoa4?autoplay=1&mute=1&playsinline=1" allow="autoplay; encrypted-media"></iframe>
+<p>D: sandbox як в Apps Script + вкладений документ (document.write)</p>
+<iframe id="d" width="500" height="300" sandbox="allow-downloads allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation"></iframe>
+<p>E: те саме через srcdoc</p>
+<iframe width="500" height="300" sandbox="allow-downloads allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" srcdoc='<body style="margin:0;background:#400"><iframe width="480" height="270" src="https://www.youtube-nocookie.com/embed/fuGDp4tEoa4?autoplay=1&mute=1&playsinline=1" allow="autoplay; encrypted-media"></iframe>'></iframe>
+<script>
+var d=document.getElementById('d').contentDocument;d.open();d.write('<body style="margin:0;background:#040"><iframe width="480" height="270" src="https://www.youtube-nocookie.com/embed/fuGDp4tEoa4?autoplay=1&mute=1&playsinline=1" allow="autoplay; encrypted-media"></iframe>');d.close();
+</script>
 </body>
